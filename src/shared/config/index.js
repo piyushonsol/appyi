@@ -25,9 +25,11 @@ const config = {
   },
 
   rabbitmq: {
-    url: process.env.RABBITMQ_URL || "amqp://localhost",
+    url: process.env.RABBITMQ_URL || "amqp://localhost:5672",
     queue: process.env.RABBITMQ_QUEUE || "myapp_queue",
-    publisherconfirm: process.env.RABBITMQ_PUBLISHER_CONFIRM || true,
+    // Whether to enable publisher confirms (true or false)
+    // this is useful for ensuring that messages are successfully published to the queue
+    publisherconfirm: process.env.RABBITMQ_PUBLISHER_CONFIRM || false,
     retryAttempts: process.env.RABBITMQ_RETRY_ATTEMPTS || 5,
     retryDelay: process.env.RABBITMQ_RETRY_DELAY || 5000,
   },
