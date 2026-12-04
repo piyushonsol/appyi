@@ -12,7 +12,7 @@ services:
     volumes:
       #this is the named volume for PostgreSQL data persistence
       - postgres_data:/var/lib/postgresql/data
-      - ./scripts/init-postgres.sql:/docker-entrypoint-initdb.d/init-postgres.sql
+      - ./script/init-postgres.sql:/docker-entrypoint-initdb.d/init-postgres.sql
       # this is the bind mount for the initialization script
     networks:
       - api-monitoring-network
