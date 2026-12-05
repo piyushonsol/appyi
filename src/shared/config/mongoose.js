@@ -27,6 +27,7 @@ class Mongooseconnection {
       });
       logger.info(`MongoDB connected successfully ${config.mongo.URI}`);
 
+      this.connection = mongoose.connection;
       this.connection.on("error", (err) => {
         logger.error(`MongoDB connection error: ${err.message}`);
         process.exit(1);
@@ -54,8 +55,14 @@ class Mongooseconnection {
       logger.error(`MongoDB disconnection error: ${error.message}`);
     }
   }
+  /**
+   *
+   * @returns Promise<{mongoose.Connection}>
+   */
 
   getConnection() {
     return this.connection;
   }
 }
+
+export default new Mongooseconnection();
