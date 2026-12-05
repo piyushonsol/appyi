@@ -30,9 +30,9 @@ const config = {
     queue: process.env.RABBITMQ_QUEUE || "myapp_queue",
     // Whether to enable publisher confirms (true or false)
     // this is useful for ensuring that messages are successfully published to the queue
-    publisherconfirm: process.env.RABBITMQ_PUBLISHER_CONFIRM || false,
-    retryAttempts: process.env.RABBITMQ_RETRY_ATTEMPTS || 5,
-    retryDelay: process.env.RABBITMQ_RETRY_DELAY || 1000,
+    publisherconfirm: process.env.RABBITMQ_PUBLISHER_CONFIRM === "true",
+    retryAttempts: Number(process.env.RABBITMQ_RETRY_ATTEMPTS || 5),
+    retryDelay: Number(process.env.RABBITMQ_RETRY_DELAY || 1000),
   },
 
   rateLimit: {
