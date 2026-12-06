@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import SecurityUtils from "../utils/securityutils.js";
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 
 const userSchema = new mongoose.Schema(
   {
@@ -35,9 +35,13 @@ const userSchema = new mongoose.Schema(
       required: true,
       minlength: 8,
       validate: {
-        validator: function (v) {
-          if (this.ismodified(v) && password && !password.startsWith("$2b$")) {
-            const validationResult = SecurityUtils.validatePassword(v);
+        validator: function (value) {
+          if (
+            this.isModified("password") &&
+            value &&
+            !value.startsWith("$2b$")
+          ) {
+            const validationResult = SecurityUtils.validatePassword(value);
             return validationResult.success;
           }
           return true;
@@ -47,7 +51,7 @@ const userSchema = new mongoose.Schema(
             const validationResult = SecurityUtils.validatePassword(
               props.value,
             );
-            return validationResult.errors.join(".");
+            return (validationResult.errors || []).join(".");
           }
           return "password validation failed";
         },

@@ -1,5 +1,5 @@
 import logger from "../config/logger.js";
-import ResponseFormatter from "../utils/responseFormatter.js";
+import ResponseFormatter from "../utils/responseformat.js";
 
 // Agent
 const errorHandler = (err, req, res) => {

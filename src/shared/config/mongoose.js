@@ -21,9 +21,7 @@ class Mongooseconnection {
         return this.connection;
       }
       this.connection = await mongoose.connect(config.mongo.URI, {
-        dbName: config.mongo.DB_NAME || "myapp",
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
+        dbName: config.mongo.DB_NAME,
       });
       logger.info(`MongoDB connected successfully ${config.mongo.URI}`);
 
@@ -40,7 +38,7 @@ class Mongooseconnection {
       return this.connection;
     } catch (error) {
       logger.error(`MongoDB connection error: ${error.message}`);
-      process.exit(1);
+      throw error;
     }
   }
 

@@ -53,6 +53,7 @@ class PostgresConfig {
       logger.info(`pg connection test successful: ${result.rows[0].now}`);
     } catch (err) {
       logger.error(`pg connection test failed: ${err.message}`);
+      throw err;
     }
   }
 

@@ -9,6 +9,7 @@ const config = {
 
   mongo: {
     URI: process.env.MONGO_URI || "mongodb://localhost:27017/myapp",
+    DB_NAME: process.env.MONGO_DB_NAME || "myapp",
   },
 
   jwt: {

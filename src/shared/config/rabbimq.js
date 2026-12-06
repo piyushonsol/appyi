@@ -3,7 +3,7 @@ import amqp from "amqplib";
 // , which is a message broker that allows applications to communicate with each other by sending and receiving messages.
 //  The library provides an API for connecting to a RabbitMQ server, creating channels,
 //  and publishing and consuming messages from queues.
-import config from "./config.js";
+import config from "./index.js";
 import logger from "./logger.js";
 
 class RabbitMQConfig {

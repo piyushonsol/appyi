@@ -6,15 +6,9 @@ import logger from "./shared/config/logger.js";
 import mongodb from "./shared/config/mongoose.js";
 import postgres from "./shared/config/postgres.js";
 import rabbitmq from "./shared/config/rabbimq.js";
-import errorHandler from "./shared/middlewares/errorHandler.js";
-import ResponseFormatter from "./shared/utils/responseFormatter.js";
+import errorHandler from "./shared/middleware/errorHandler.js";
+import ResponseFormatter from "./shared/utils/responseformat.js";
 import cookieParser from "cookie-parser";
-
-// Routers
-import authRouter from "./services/auth/routes/authRouter.js";
-import clientRouter from "./services/client/routes/clientRoutes.js";
-import ingestRouter from "./services/ingest/routes/ingestRoutes.js";
-import analyticsRouter from "./services/analytics/routes/analyticsRoutes.js";
 
 /**
  * Initialize Express app
@@ -88,9 +82,6 @@ app.get("/", (req, res) => {
         version: "1.0.0",
         endpoints: {
           health: "/health",
-          auth: "/api/auth",
-          ingest: "/api/hit",
-          analytics: "/api/analytics",
         },
       },
       "API Hit Monitoring Service",
@@ -99,12 +90,9 @@ app.get("/", (req, res) => {
 });
 
 /**
- * API Routes
+ * API routes are not present in this checkout yet. Keep the implemented
+ * health/root endpoints available and let unknown API paths return 404.
  */
-app.use("/api/auth", authRouter);
-app.use("/api/hit", ingestRouter);
-app.use("/api/analytics", analyticsRouter);
-app.use("/api", clientRouter);
 
 /**
  * 404 Handler
@@ -148,10 +136,10 @@ async function startServer() {
   try {
     await initializeConnection();
 
-    const server = app.listen(config.port, () => {
-      logger.info(`Server started on port ${config.port}`);
-      logger.info(`Environment: ${config.node_env}`);
-      logger.info(`API available at: http://localhost:${config.port}`);
+    const server = app.listen(config.PORT, () => {
+      logger.info(`Server started on port ${config.PORT}`);
+      logger.info(`Environment: ${config.NODE_ENV}`);
+      logger.info(`API available at: http://localhost:${config.PORT}`);
     });
 
     const gracefulShutdown = async (signal) => {

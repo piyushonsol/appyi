@@ -7,7 +7,7 @@ import config from "./index.js";
 const logger = winston.createLogger({
   level: config.NODE_ENV === "production" ? "info" : "debug",
   format: winston.format.combine(
-    winston.format.timestamp((format = "YYYY-MM-DD HH:mm:ss")),
+    winston.format.timestamp({ format: "YYYY-MM-DD HH:mm:ss" }),
     winston.format.errors({ stack: true }), // this will include the stack trace in the log message if an error is logged
     winston.format.splat(), // this will allow for string interpolation in log messages, so you can use placeholders like %s or %d in your log messages and pass in values to replace them
     winston.format.json(),
@@ -27,7 +27,7 @@ const logger = winston.createLogger({
 if (config.NODE_ENV !== "production") {
   logger.add(
     new winston.transports.Console({
-      format: winston.combine(
+      format: winston.format.combine(
         winston.format.colorize(),
         winston.format.simple(),
       ),
