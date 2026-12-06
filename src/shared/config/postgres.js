@@ -44,7 +44,7 @@ class PostgresConfig {
       return this.pool;
     }
   }
-  async testpool() {
+  async testConnection() {
     try {
       const pool = this.getpool();
       const client = await pool.connect();
